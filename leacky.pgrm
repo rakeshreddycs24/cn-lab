@@ -1,0 +1,26 @@
+
+# Leaky Bucket Algorithm
+
+bucket_size = 10
+output_rate = 3
+bucket = 0
+
+n = int(input("Enter number of packets: "))
+
+for i in range(n):
+    incoming = int(input("Enter incoming packet size: "))
+
+    if bucket + incoming <= bucket_size:
+        bucket += incoming
+        print("Packets added:", incoming)
+    else:
+        print("Bucket overflow! Packets dropped:", incoming)
+
+    sent = min(bucket, output_rate)
+    bucket -= sent
+
+    print("Packets sent:", sent)
+    print("Packets remaining:", bucket)
+    print("-------------------")
+
+print("Remaining packets:", bucket)
