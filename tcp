@@ -1,0 +1,27 @@
+
+import socket
+
+# Create TCP socket
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# Bind IP address and port
+server.bind(('localhost', 5000))
+
+# Listen for client
+server.listen(1)
+print("Server waiting for client...")
+
+# Accept connection
+conn, addr = server.accept()
+print("Client connected:", addr)
+
+# Receive message
+message = conn.recv(1024).decode()
+print("Client says:", message)
+
+# Send response
+conn.send("Message received by server".encode())
+
+# Close connection
+conn.close()
+server.close()
